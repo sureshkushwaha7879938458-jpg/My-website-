@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Color Trade Pro</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f1720;color:#fff;text-align:center}
+h1{color:#00e5a8}
+#timer{font-size:38px;margin:10px}
+#result{font-size:55px;margin:10px}
+.hidden{display:none}
+.admin{background:#111;padding:15px;margin-top:20px;border-top:2px solid #00e5a8}
+input,select,button{padding:8px;margin:5px;border-radius:5px;border:none}
+button{background:#00e5a8}
+</style>
+</head>
+<body>
+
+<h1 id="title">COLOR TRADE</h1>
+
+<div id="timer">10</div>
+<div id="result">0</div>
+<div id="info"></div>
+
+<div id="adminPanel" class="admin hidden">
+  <h3>ADMIN CONTROL</h3>
+  Number: <input type="number" id="num" min="0" max="9"><br>
+  Color:
+  <select id="color">
+    <option>Green</option>
+    <option>Red</option>
+    <option>Violet</option>
+  </select><br>
+  Big/Small:
+  <select id="size">
+    <option>Big</option>
+    <option>Small</option>
+  </select><br>
+  <button onclick="setResult()">Set Result</button>
+</div>
+
+<script>
+let tapCount=0;
+document.getElementById("title").onclick=function(){
+  tapCount++;
+  if(tapCount==5){
+    document.getElementById("adminPanel").classList.remove("hidden");
+  }
+};
+
+let current = {num:0,color:"Green",size:"Small"};
+
+function setResult(){
+  current.num = document.getElementById("num").value;
+  current.color = document.getElementById("color").value;
+  current.size = document.getElementById("size").value;
+}
+
+function update(){
+  let now = Math.floor(Date.now()/1000);
+  let t = 10 - (now%10);
+  document.getElementById("timer").innerText = t;
+
+  if(t==10){
+    document.getElementById("result").innerText = current.num;
+    document.getElementById("info").innerHTML =
+      current.color + " | " + current.size;
+  }
+}
+setInterval(update,1000);
+</script>
+
+</body>
+</html>
